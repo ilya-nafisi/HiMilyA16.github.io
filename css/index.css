@@ -1,28 +1,6 @@
 /* =========================================
    Global Reset & Non-Clickable Base Styles
    ========================================= */
-html {
-  scroll-behavior: smooth;
-}
-
-*,
-*::before,
-*::after {
-  cursor: default !important;
-}
-
-/* Allow pointer on clickable links */
-a,
-select,
-.form-select,
-.region-close,
-.navbar-toggler,
-.carousel-indicators button,
-.dropdown-toggle,
-.arrow-btn,
-.link-green {
-  cursor: pointer !important;
-}
 
 body {
   font-family: sans-serif;
@@ -32,12 +10,19 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  cursor: default;
 }
 
-/* Scroll Spy Highlight Effect */
-section:target {
-  background-color: rgba(128, 195, 67, 0.05);
-  border-left: 4px solid #80c343;
+a,
+button,
+select,
+.form-select,
+.region-close,
+.navbar-toggler,
+.carousel-indicators button,
+.dropdown-toggle,
+.arrow-btn {
+  cursor: pointer !important;
 }
 
 /* =========================================
@@ -66,7 +51,6 @@ section:target {
   font-weight: 600 !important;
   line-height: 38px !important;
   border-radius: 50rem !important;
-  cursor: default !important;
   text-align: center;
   text-decoration: none;
   vertical-align: middle;
@@ -169,7 +153,6 @@ section:target {
   height: 20px;
 }
 
-.main-nav > li > span,
 .main-nav > li > a {
   display: block;
   padding: 0 24px;
@@ -181,7 +164,6 @@ section:target {
     background-color 0.2s ease;
 }
 
-.main-nav > li > span:hover,
 .main-nav > li > a:hover {
   color: #40810c !important;
   background-color: #f0f0f0 !important;
@@ -201,11 +183,11 @@ section:target {
 .mega-main-link:hover {
   background-color: #e6e6e6;
 }
-.mega-sub-links span {
+.mega-sub-links a {
   font-size: 15px;
   color: #444;
 }
-.mega-sub-links span:hover {
+.mega-sub-links a:hover {
   color: #40810c;
 }
 
@@ -242,7 +224,6 @@ section:target {
   text-align: left;
 }
 
-/* Custom Indicators for Bootstrap Carousel */
 .custom-carousel-indicators {
   position: absolute !important;
   bottom: 30px !important;
@@ -307,18 +288,21 @@ section:target {
 }
 
 /* =========================================
-   Categories
+   Categories (Centered, max-width, inner scale)
    ========================================= */
 .categories-wrap {
-  width: 100%;
-  padding-left: 64px;
-  padding-right: 64px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 .category-row {
   display: flex;
-  flex-wrap: nowrap;
+  justify-content: center;
+  width: 100%; /* Ensures it takes up the full space so it can center the items */
   overflow-x: auto;
   gap: 20px;
+  padding-top: 15px;
   padding-bottom: 15px;
   scrollbar-width: thin;
   scrollbar-color: #222 #e0e0e0;
@@ -336,15 +320,24 @@ section:target {
 }
 
 .category-item {
-  flex: 1 0 200px;
+  flex: 1;
+  max-width: 220px;
+  min-width: 160px;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.category-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  text-decoration: none;
   transition: transform 0.3s ease;
-  padding: 10px 0;
 }
+.category-item:hover .category-inner {
+  transform: scale(1.05);
+}
+
 .category-box {
   height: 150px;
   width: 100%;
@@ -366,9 +359,6 @@ section:target {
     font-weight 0.3s ease;
   margin-top: 15px;
   color: #222;
-}
-.category-item:hover {
-  transform: scale(1.05);
 }
 .category-item:hover .category-label {
   color: #000 !important;
@@ -413,18 +403,15 @@ section:target {
 .offer-card:hover .offer-card-inner {
   border-top-color: #80c343;
 }
+
 .offer-content {
   background: rgba(255, 255, 255, 0.75);
   transition: background 0.3s ease;
 }
 .offer-card:hover .offer-content {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 1) 0%,
-    rgba(255, 255, 255, 0.9) 50%,
-    rgba(255, 255, 255, 0.2) 100%
-  );
+  background: rgba(255, 255, 255, 0.85);
 }
+
 .offer-title {
   margin: 0 0 10px 0;
   font-size: 31px;
@@ -460,7 +447,7 @@ section:target {
 }
 
 /* =========================================
-   Insights (Arrows)
+   Insights (Standard Bootstrap Grid with 1074px scroll trigger)
    ========================================= */
 .insight-image-wrapper {
   position: relative;
@@ -540,6 +527,7 @@ section:target {
    ========================================= */
 .link-green {
   display: inline-block;
+  align-self: flex-start;
   color: #40810c;
   font-size: 18px;
   font-weight: 600;
@@ -547,9 +535,7 @@ section:target {
   position: relative;
   text-decoration: none !important;
   padding-bottom: 2px;
-  cursor: pointer !important;
 }
-
 .link-green::after {
   content: "";
   position: absolute;
@@ -562,11 +548,9 @@ section:target {
   transform-origin: bottom left;
   transition: transform 0.3s ease-out;
 }
-
 .link-green:hover {
   color: #40810c !important;
 }
-
 .link-green:hover::after {
   transform: scaleX(1);
 }
@@ -617,16 +601,15 @@ section:target {
 .footer-links li {
   margin-bottom: 12.8px;
 }
-.footer-links span {
+.footer-links a {
   color: #222;
   font-size: 18px;
   position: relative;
   display: inline-block;
-  cursor: default !important;
   text-decoration: none !important;
 }
 
-.footer-links span::after {
+.footer-links a::after {
   content: "";
   position: absolute;
   width: 100%;
@@ -639,10 +622,10 @@ section:target {
   transition: transform 0.3s ease-out;
 }
 
-.footer-links span:hover {
+.footer-links a:hover {
   color: #000;
 }
-.footer-links span:hover::after {
+.footer-links a:hover::after {
   transform: scaleX(1);
 }
 
@@ -662,12 +645,13 @@ section:target {
   display: flex;
   justify-content: center;
 }
-.social-links span {
+.social-links a {
   color: #333;
   font-size: 33.6px;
   line-height: 1;
+  text-decoration: none;
 }
-.social-links span:hover {
+.social-links a:hover {
   color: #40810c;
 }
 
@@ -677,17 +661,18 @@ section:target {
   flex-wrap: wrap;
   justify-content: center;
 }
-.legal-links span {
+.legal-links a {
   padding: 0 16px;
   border-right: 1px solid #e0e0e0;
   color: #222;
   font-size: 14px;
   line-height: 29.6px;
+  text-decoration: none;
 }
-.legal-links span:hover {
+.legal-links a:hover {
   text-decoration: underline;
 }
-.legal-links span:last-child {
+.legal-links a:last-child {
   border-right: none;
 }
 
@@ -722,6 +707,10 @@ section:target {
     padding-left: 20px;
     padding-right: 20px;
   }
+  .insights-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
   .brands-panel {
     gap: 24px;
     padding: 16px 20px;
@@ -733,7 +722,6 @@ section:target {
     margin-left: auto;
   }
 
-  .main-nav > li > span,
   .main-nav > li > a {
     padding: 0;
     border-bottom: 1px solid #e0e0e0;
@@ -768,6 +756,47 @@ section:target {
   }
 }
 
+/* Exact 1074px Responsive Trigger for both Categories & Insights */
+@media (max-width: 1074px) {
+  /* Categories scroll fix */
+  .category-row {
+    justify-content: flex-start;
+  }
+  .category-item {
+    flex: 0 0 200px;
+  }
+
+  /* Insights scroll implementation */
+  .insights-container {
+    overflow: hidden;
+  }
+  .insights-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    margin-right: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #222 #e0e0e0;
+  }
+  .insights-row::-webkit-scrollbar {
+    height: 4px;
+  }
+  .insights-row::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 4px;
+  }
+  .insights-row::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 4px;
+  }
+
+  /* Force Bootstrap columns to take full width so they look huge like the screenshot */
+  .insights-row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 575.98px) {
   .region-select {
     width: 150px;
@@ -775,7 +804,7 @@ section:target {
   .block-title {
     font-size: 28px;
   }
-  .legal-links span {
+  .legal-links a {
     padding: 0 10px;
   }
 }
