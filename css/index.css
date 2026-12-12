@@ -1,0 +1,781 @@
+/* =========================================
+   Global Reset & Non-Clickable Base Styles
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  cursor: default !important;
+}
+
+/* Allow pointer on clickable links */
+a,
+select,
+.form-select,
+.region-close,
+.navbar-toggler,
+.carousel-indicators button,
+.dropdown-toggle,
+.arrow-btn,
+.link-green {
+  cursor: pointer !important;
+}
+
+body {
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Scroll Spy Highlight Effect */
+section:target {
+  background-color: rgba(128, 195, 67, 0.05);
+  border-left: 4px solid #80c343;
+}
+
+/* =========================================
+   Layout Utilities
+   ========================================= */
+.page-padding {
+  padding-left: 64px;
+  padding-right: 64px;
+}
+
+.offers-padding {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn-green {
+  display: inline-block;
+  background-color: #80c343 !important;
+  color: #222 !important;
+  border: 1px solid #80c343 !important;
+  padding: 0 24px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 38px !important;
+  border-radius: 50rem !important;
+  cursor: default !important;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+}
+
+.btn-green:hover {
+  background-color: #92d159 !important;
+  color: #222 !important;
+  border-color: #92d159 !important;
+}
+
+/* =========================================
+   Region Banner
+   ========================================= */
+.region-banner {
+  height: 58.4px;
+  background-color: #222 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.region-text {
+  font-size: 14px;
+}
+.region-select {
+  width: 290px;
+  height: 37.6px;
+  padding: 0 48px 0 17.6px;
+  background-color: #474747;
+  color: #fff;
+  font-size: 15.2px;
+  box-shadow: none;
+  border: none;
+}
+.region-close {
+  margin-left: 38px !important;
+  margin-right: 14px !important;
+  font-size: 11px;
+  opacity: 1;
+}
+
+/* =========================================
+   Brands Bar
+   ========================================= */
+.brands-bar {
+  position: relative;
+  z-index: 1100;
+  height: 41.6px;
+  background-color: #333;
+  color: #fff;
+}
+.brands-link {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.brands-link i {
+  margin-right: 6px;
+  font-size: 17.6px;
+}
+
+/* =========================================
+   Header Icons & User Dropdown
+   ========================================= */
+.bar-icon {
+  position: relative;
+  color: #fff;
+  font-size: 17.6px;
+  line-height: 1;
+}
+.cart-count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background-color: #333;
+  color: #fff;
+  font-size: 9px;
+  line-height: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   Main Navigation & Mega Menu
+   ========================================= */
+.main-header {
+  z-index: 1000;
+}
+.main-logo {
+  width: 82.4px;
+  height: 20px;
+}
+
+.main-nav > li > span,
+.main-nav > li > a {
+  display: block;
+  padding: 0 24px;
+  color: #222;
+  font-size: 18px;
+  line-height: 65.6px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.main-nav > li > span:hover,
+.main-nav > li > a:hover {
+  color: #40810c !important;
+  background-color: #f0f0f0 !important;
+}
+
+.search-link {
+  color: #222;
+  font-size: 17.6px;
+  line-height: 1;
+  padding-right: 20px;
+}
+
+.mega-main-link {
+  font-size: 16px;
+  color: #222;
+}
+.mega-main-link:hover {
+  background-color: #e6e6e6;
+}
+.mega-sub-links span {
+  font-size: 15px;
+  color: #444;
+}
+.mega-sub-links span:hover {
+  color: #40810c;
+}
+
+/* =========================================
+   Bootstrap Carousel Overrides
+   ========================================= */
+.hero-image {
+  min-height: 500px;
+  object-fit: cover;
+}
+
+.carousel-caption h2 {
+  font-size: 43.2px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.carousel-caption p {
+  font-size: 22.4px;
+}
+.carousel-caption .slide-small {
+  font-size: 18px;
+}
+.win-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.custom-caption {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10%;
+  right: 50%;
+  text-align: left;
+}
+
+/* Custom Indicators for Bootstrap Carousel */
+.custom-carousel-indicators {
+  position: absolute !important;
+  bottom: 30px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  background-color: rgba(60, 64, 60, 0.9) !important;
+  border-radius: 50px !important;
+  width: max-content !important;
+  right: auto !important;
+  gap: 10px !important;
+  transition: background-color 0.3s ease !important;
+}
+
+.custom-carousel-indicators:hover {
+  background-color: rgba(20, 22, 20, 0.95) !important;
+}
+
+.custom-carousel-indicators [data-bs-target] {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background-color: #fff !important;
+  border: none !important;
+  opacity: 0.7 !important;
+  margin: 0 !important;
+  transition: all 0.3s ease !important;
+  box-sizing: border-box !important;
+}
+
+.custom-carousel-indicators .active {
+  width: 45px !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   Section Blocks
+   ========================================= */
+.block {
+  padding-top: 58.5px;
+  padding-bottom: 58.5px;
+}
+.block-categories {
+  padding-bottom: 77.5px;
+}
+.block-insights {
+  padding-bottom: 47.5px;
+}
+.block-discover {
+  padding-bottom: 55px;
+}
+.block-title {
+  margin-bottom: 52px;
+  font-size: 43.2px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   Categories
+   ========================================= */
+.categories-wrap {
+  width: 100%;
+  padding-left: 64px;
+  padding-right: 64px;
+}
+.category-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 15px;
+  scrollbar-width: thin;
+  scrollbar-color: #222 #e0e0e0;
+}
+.category-row::-webkit-scrollbar {
+  height: 4px;
+}
+.category-row::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+.category-row::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+
+.category-item {
+  flex: 1 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+  padding: 10px 0;
+}
+.category-box {
+  height: 150px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.category-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.category-label {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  transition:
+    color 0.3s ease,
+    font-weight 0.3s ease;
+  margin-top: 15px;
+  color: #222;
+}
+.category-item:hover {
+  transform: scale(1.05);
+}
+.category-item:hover .category-label {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+/* =========================================
+   Custom Aspect Ratio Boxes
+   ========================================= */
+.aspect-box-offer {
+  width: 100%;
+  aspect-ratio: 1416 / 691;
+  overflow: hidden;
+}
+.aspect-box-card {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.aspect-box-discover {
+  width: 100%;
+  aspect-ratio: 720 / 400;
+  overflow: hidden;
+}
+
+/* =========================================
+   Offers
+   ========================================= */
+.offer-card {
+  position: relative;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.3s ease;
+  margin: 0;
+}
+.offer-card-inner {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.offer-card:hover .offer-card-inner {
+  border-top-color: #80c343;
+}
+.offer-content {
+  background: rgba(255, 255, 255, 0.75);
+  transition: background 0.3s ease;
+}
+.offer-card:hover .offer-content {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+}
+.offer-title {
+  margin: 0 0 10px 0;
+  font-size: 31px;
+  font-weight: 500;
+  color: #222;
+  transition: transform 0.3s ease;
+}
+.offer-subtitle {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  color: #333;
+  max-width: 80%;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.offer-link {
+  font-size: 18px;
+  font-weight: 600;
+  color: #40810c;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.offer-card:hover .offer-subtitle,
+.offer-card:hover .offer-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   Insights (Arrows)
+   ========================================= */
+.insight-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.insight-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(200, 200, 200, 0.85);
+  color: #333;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+  z-index: 10;
+}
+.arrow-left {
+  left: 15px;
+}
+.arrow-right {
+  right: 15px;
+}
+.insight-image-wrapper:hover .arrow-btn {
+  opacity: 1;
+}
+.arrow-btn:hover {
+  background-color: #80c343 !important;
+  color: #fff !important;
+}
+
+.insight-card .card-title,
+.discover-card .card-title {
+  margin-top: 24px;
+  font-size: 22.4px;
+  font-weight: 500;
+}
+.insight-card .card-title {
+  margin-bottom: 4px;
+}
+.discover-card .card-title {
+  margin-bottom: 6.4px;
+}
+.insight-card .card-text {
+  max-height: calc(1.35em * 3);
+  overflow: hidden;
+  margin-bottom: 29px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.discover-card {
+  color: #000;
+}
+.discover-card .card-text {
+  margin-bottom: 29px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Animated Links
+   ========================================= */
+.link-green {
+  display: inline-block;
+  color: #40810c;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  position: relative;
+  text-decoration: none !important;
+  padding-bottom: 2px;
+  cursor: pointer !important;
+}
+
+.link-green::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #40810c;
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.3s ease-out;
+}
+
+.link-green:hover {
+  color: #40810c !important;
+}
+
+.link-green:hover::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   Back to Top
+   ========================================= */
+.back-to-top {
+  display: block;
+  height: 54.4px;
+  background-color: #f8f8f8;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+.back-to-top:hover {
+  background-color: #eaeaea;
+}
+.back-to-top span {
+  display: block;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 54.4px;
+}
+.back-to-top:hover span {
+  color: #40810c;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.site-footer {
+  padding-top: 23px;
+  background-color: #f0f0f0;
+}
+.footer-title {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.footer-title-second {
+  margin-top: 33px;
+}
+.footer-links {
+  margin: 0;
+  padding: 0;
+}
+.footer-links li {
+  margin-bottom: 12.8px;
+}
+.footer-links span {
+  color: #222;
+  font-size: 18px;
+  position: relative;
+  display: inline-block;
+  cursor: default !important;
+  text-decoration: none !important;
+}
+
+.footer-links span::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: #222;
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.3s ease-out;
+}
+
+.footer-links span:hover {
+  color: #000;
+}
+.footer-links span:hover::after {
+  transform: scaleX(1);
+}
+
+.footer-line {
+  margin-top: 34px;
+  margin-bottom: 0;
+  border-top: 1px solid #e0e0e0;
+  opacity: 1;
+}
+.footer-bottom {
+  padding: 26px 0 48px;
+}
+
+.social-links {
+  gap: 30px;
+  margin-bottom: 29px;
+  display: flex;
+  justify-content: center;
+}
+.social-links span {
+  color: #333;
+  font-size: 33.6px;
+  line-height: 1;
+}
+.social-links span:hover {
+  color: #40810c;
+}
+
+.legal-links {
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.legal-links span {
+  padding: 0 16px;
+  border-right: 1px solid #e0e0e0;
+  color: #222;
+  font-size: 14px;
+  line-height: 29.6px;
+}
+.legal-links span:hover {
+  text-decoration: underline;
+}
+.legal-links span:last-child {
+  border-right: none;
+}
+
+.language-link {
+  margin-bottom: 26px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+}
+.language-link i {
+  margin-right: 5px;
+  font-size: 17.6px;
+}
+.copyright {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* =========================================
+   Responsive Adjustments
+   ========================================= */
+@media (max-width: 991.98px) {
+  .page-padding {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .offers-padding {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .categories-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .brands-panel {
+    gap: 24px;
+    padding: 16px 20px;
+  }
+  .region-text {
+    display: none;
+  }
+  .region-select {
+    margin-left: auto;
+  }
+
+  .main-nav > li > span,
+  .main-nav > li > a {
+    padding: 0;
+    border-bottom: 1px solid #e0e0e0;
+    line-height: 52px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .custom-caption {
+    left: 20px;
+    right: 20px;
+    align-items: center !important;
+    text-align: center;
+  }
+  .carousel-caption h2 {
+    font-size: 32px;
+  }
+  .carousel-caption p {
+    font-size: 18px;
+  }
+
+  .block-title {
+    margin-bottom: 32px;
+    font-size: 32px;
+  }
+  .offer-title {
+    font-size: 24px;
+  }
+  .footer-line {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .region-select {
+    width: 150px;
+  }
+  .block-title {
+    font-size: 28px;
+  }
+  .legal-links span {
+    padding: 0 10px;
+  }
+}
