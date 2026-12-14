@@ -66,36 +66,75 @@ select,
   border-color: #92d159 !important;
 }
 
+.btn-white {
+  display: inline-block;
+  background-color: #fff !important;
+  color: #222 !important;
+  border: 1px solid #fff !important;
+  padding: 0 24px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 38px !important;
+  border-radius: 50rem !important;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+}
+
+.btn-white:hover {
+  background-color: #eaeaea !important;
+  border-color: #eaeaea !important;
+}
+
 /* =========================================
    Region Banner
    ========================================= */
+.region-banner.alert-dismissible {
+  padding-right: 0 !important;
+}
+
 .region-banner {
-  height: 58.4px;
+  min-height: 58.4px;
+  height: auto;
   background-color: #222 !important;
   color: #fff !important;
   border: none !important;
   border-radius: 0 !important;
-  padding: 0 !important;
+  padding: 10px 0 !important;
   margin: 0 !important;
+}
+.region-banner .container-fluid {
+  flex-wrap: nowrap;
+  gap: 12px;
 }
 .region-text {
   font-size: 14px;
 }
 .region-select {
   width: 290px;
-  height: 37.6px;
-  padding: 0 48px 0 17.6px;
-  background-color: #474747;
-  color: #fff;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 44px 0 18px;
+  background-color: #474747 !important;
+  color: #fff !important;
   font-size: 15.2px;
   box-shadow: none;
-  border: none;
+  border: none !important;
+  border-radius: 50rem !important;
+  background-position: right 16px center;
+  background-size: 16px 12px;
 }
 .region-close {
-  margin-left: 38px !important;
-  margin-right: 14px !important;
+  position: static !important;
+  padding: 0 !important;
+  margin: 0 0 0 16px !important;
+  align-self: center;
   font-size: 11px;
-  opacity: 1;
+  opacity: 1 !important;
 }
 
 /* =========================================
@@ -140,6 +179,11 @@ select,
   font-size: 9px;
   line-height: 12px;
   text-align: center;
+}
+
+.navbar-bar-icon {
+  color: #222;
+  font-size: 20px;
 }
 
 /* =========================================
@@ -203,25 +247,40 @@ select,
   font-size: 43.2px;
   font-weight: 600;
   line-height: 1.2;
+  margin-left: 0;
+  margin-right: 0;
 }
 .carousel-caption p {
   font-size: 22.4px;
+  margin-left: 0;
+  margin-right: 0;
 }
 .carousel-caption .slide-small {
   font-size: 18px;
 }
+
+.custom-caption {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  margin: 0;
+  padding-left: 10%;
+  padding-right: 10%;
+  max-width: 100%;
+  text-align: left;
+}
+
 .win-icon {
   width: 22px;
   height: 22px;
 }
-
-.custom-caption {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 10%;
-  right: 50%;
-  text-align: left;
+.slide-win-link {
+  color: #0078d4;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .custom-carousel-indicators {
@@ -288,7 +347,7 @@ select,
 }
 
 /* =========================================
-   Categories (Centered, max-width, inner scale)
+   Categories
    ========================================= */
 .categories-wrap {
   max-width: 1400px;
@@ -299,7 +358,7 @@ select,
 .category-row {
   display: flex;
   justify-content: center;
-  width: 100%; /* Ensures it takes up the full space so it can center the items */
+  width: 100%;
   overflow-x: auto;
   gap: 20px;
   padding-top: 15px;
@@ -447,7 +506,7 @@ select,
 }
 
 /* =========================================
-   Insights (Standard Bootstrap Grid with 1074px scroll trigger)
+   Insights
    ========================================= */
 .insight-image-wrapper {
   position: relative;
@@ -694,6 +753,89 @@ select,
 /* =========================================
    Responsive Adjustments
    ========================================= */
+
+/* Laptop & Tablet: 2-row region banner like screenshot + collapsed navbar */
+@media (max-width: 1199.98px) {
+  .region-banner {
+    padding: 16px 0 !important;
+  }
+  .region-banner .page-padding {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .region-banner .container-fluid {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    column-gap: 12px;
+  }
+  .region-text {
+    order: 1;
+    flex: 1 1 auto;
+    margin-right: 0 !important;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .region-close {
+    order: 2;
+    margin: 0 !important;
+    align-self: center;
+  }
+  /* Force break after text + close */
+  .region-banner .container-fluid::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .region-select {
+    order: 4;
+    flex: 1 1 0%;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    height: 46px;
+    padding: 0 40px 0 20px;
+    font-size: 16px;
+    margin-right: 0;
+  }
+  .region-banner .btn-green {
+    order: 5;
+    flex: 0 0 auto;
+    margin-left: 0 !important;
+    height: 46px;
+    line-height: 46px !important;
+    padding: 0 26px !important;
+    font-size: 16px !important;
+  }
+
+  .main-header .page-padding {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .main-nav > li > a {
+    padding: 0;
+    border-bottom: 1px solid #e0e0e0;
+    line-height: 52px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .custom-caption {
+    padding-left: 20px;
+    padding-right: 20px;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .carousel-caption h2 {
+    font-size: 32px;
+  }
+  .carousel-caption p {
+    font-size: 18px;
+  }
+}
+
+/* Standard tablet/mobile padding and fonts */
 @media (max-width: 991.98px) {
   .page-padding {
     padding-left: 20px;
@@ -715,33 +857,6 @@ select,
     gap: 24px;
     padding: 16px 20px;
   }
-  .region-text {
-    display: none;
-  }
-  .region-select {
-    margin-left: auto;
-  }
-
-  .main-nav > li > a {
-    padding: 0;
-    border-bottom: 1px solid #e0e0e0;
-    line-height: 52px;
-    width: 100%;
-    text-align: left;
-  }
-
-  .custom-caption {
-    left: 20px;
-    right: 20px;
-    align-items: center !important;
-    text-align: center;
-  }
-  .carousel-caption h2 {
-    font-size: 32px;
-  }
-  .carousel-caption p {
-    font-size: 18px;
-  }
 
   .block-title {
     margin-bottom: 32px;
@@ -756,9 +871,8 @@ select,
   }
 }
 
-/* Exact 1074px Responsive Trigger for both Categories & Insights */
+/* Exact 1074px Responsive Trigger for Categories & Insights */
 @media (max-width: 1074px) {
-  /* Categories scroll fix */
   .category-row {
     justify-content: flex-start;
   }
@@ -766,7 +880,6 @@ select,
     flex: 0 0 200px;
   }
 
-  /* Insights scroll implementation */
   .insights-container {
     overflow: hidden;
   }
@@ -790,7 +903,6 @@ select,
     border-radius: 4px;
   }
 
-  /* Force Bootstrap columns to take full width so they look huge like the screenshot */
   .insights-row > [class*="col-"] {
     flex: 0 0 100%;
     max-width: 100%;
@@ -798,9 +910,6 @@ select,
 }
 
 @media (max-width: 575.98px) {
-  .region-select {
-    width: 150px;
-  }
   .block-title {
     font-size: 28px;
   }
